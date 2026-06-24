@@ -1,0 +1,9 @@
+def add_tag(tag, tags=None):   # None is immutable, safe as default
+    if tags is None:
+        tags = []              # new list created every call
+    tags.append(tag)
+    return tags
+
+print(add_tag("python"))   # ['python']
+print(add_tag("java"))     # ['python', 'java']  ← expected ['java']
+print(add_tag("c"))        # ['python', 'java', 'c']  ← keeps growing1111
